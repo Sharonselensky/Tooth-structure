@@ -1,0 +1,867 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Understanding Tooth Structure</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: #ffffff;
+            color: #1e293b;
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        a {
+            color: #2563eb;
+            text-decoration: none;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        /* Navigation */
+        nav {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(8px);
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .nav-container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 0 20px;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            font-weight: 600;
+            font-size: 16px;
+            color: #0f172a;
+        }
+
+        .logo-mark {
+            width: 28px;
+            height: 28px;
+            background: #2563eb;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 14px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 22px;
+            flex-wrap: wrap;
+        }
+
+        .nav-links a {
+            font-size: 14px;
+            color: #475569;
+            font-weight: 500;
+        }
+
+        .nav-links a:hover {
+            color: #2563eb;
+            text-decoration: none;
+        }
+
+        /* Layout */
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        section {
+            padding: 64px 0;
+            border-top: 1px solid #f1f5f9;
+        }
+
+        section:first-of-type {
+            border-top: none;
+        }
+
+        /* Hero */
+        .hero {
+            padding: 72px 20px 56px;
+            text-align: center;
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: #eff6ff;
+            color: #1d4ed8;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 500;
+            border: 1px solid #dbeafe;
+            margin-bottom: 20px;
+        }
+
+        .badge-dot {
+            width: 6px;
+            height: 6px;
+            background: #2563eb;
+            border-radius: 50%;
+        }
+
+        h1 {
+            font-size: 42px;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            line-height: 1.1;
+            color: #0f172a;
+            margin-bottom: 16px;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        h1 .accent {
+            color: #2563eb;
+        }
+
+        .hero-subtitle {
+            font-size: 18px;
+            color: #475569;
+            max-width: 600px;
+            margin: 0 auto 28px;
+        }
+
+        .buttons {
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 11px 20px;
+            border-radius: 10px;
+            font-weight: 500;
+            font-size: 15px;
+            border: 1px solid transparent;
+            transition: all 0.15s;
+        }
+
+        .btn-primary {
+            background: #0f172a;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #1e293b;
+            text-decoration: none;
+        }
+
+        .btn-secondary {
+            background: white;
+            color: #334155;
+            border-color: #e2e8f0;
+        }
+
+        .btn-secondary:hover {
+            background: #f8fafc;
+            text-decoration: none;
+        }
+
+        /* Section headers */
+        .section-label {
+            color: #2563eb;
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            margin-bottom: 8px;
+        }
+
+        h2 {
+            font-size: 32px;
+            font-weight: 700;
+            letter-spacing: -0.01em;
+            color: #0f172a;
+            margin-bottom: 12px;
+            line-height: 1.2;
+        }
+
+        .lead {
+            color: #475569;
+            font-size: 16px;
+            margin-bottom: 28px;
+            max-width: 650px;
+        }
+
+        /* Grid */
+        .two-col {
+            display: grid;
+            grid-template-columns: 1.1fr 1fr;
+            gap: 40px;
+            align-items: start;
+        }
+
+        .image-card {
+            background: white;
+            padding: 10px;
+            border-radius: 16px;
+            box-shadow: 0 4px 24px rgba(15, 23, 42, 0.08);
+            border: 1px solid #e2e8f0;
+        }
+
+        .image-card img {
+            border-radius: 12px;
+            width: 100%;
+        }
+
+        /* Content cards */
+        .info-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-top: 20px;
+        }
+
+        .info-card {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 14px 16px;
+        }
+
+        .info-card h3 {
+            font-size: 15px;
+            font-weight: 600;
+            color: #0f172a;
+            margin-bottom: 3px;
+        }
+
+        .info-card p {
+            font-size: 14px;
+            color: #475569;
+        }
+
+        .mini-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-top: 12px;
+        }
+
+        .mini-card {
+            background: white;
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+            padding: 12px;
+        }
+
+        .mini-card h4 {
+            font-size: 13px;
+            font-weight: 600;
+            color: #0f172a;
+            margin-bottom: 2px;
+        }
+
+        .mini-card p {
+            font-size: 12px;
+            color: #64748b;
+            line-height: 1.4;
+        }
+
+        /* Layers */
+        .layers {
+            background: #f8fafc;
+        }
+
+        .layer-card {
+            background: white;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 14px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+            border-left: 4px solid;
+        }
+
+        .layer-1 { border-left-color: #2563eb; }
+        .layer-2 { border-left-color: #d97706; }
+        .layer-3 { border-left-color: #e11d48; }
+
+        .layer-card h3 {
+            font-size: 17px;
+            font-weight: 600;
+            margin-bottom: 6px;
+            color: #0f172a;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .layer-number {
+            width: 22px;
+            height: 22px;
+            border-radius: 6px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            font-weight: 600;
+            color: white;
+        }
+
+        .layer-1 .layer-number { background: #2563eb; }
+        .layer-2 .layer-number { background: #d97706; }
+        .layer-3 .layer-number { background: #e11d48; }
+
+        .layer-card p {
+            font-size: 14px;
+            color: #475569;
+            line-height: 1.5;
+        }
+
+        .tag {
+            display: inline-block;
+            margin-top: 10px;
+            font-size: 11px;
+            font-weight: 500;
+            padding: 3px 8px;
+            border-radius: 12px;
+        }
+
+        .tag-blue { background: #eff6ff; color: #1d4ed8; }
+        .tag-amber { background: #fffbeb; color: #b45309; }
+        .tag-rose { background: #fff1f2; color: #be123c; }
+
+        /* Types */
+        .type-list {
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+            margin-top: 24px;
+        }
+
+        .type-item {
+            display: flex;
+            gap: 14px;
+        }
+
+        .type-icon {
+            width: 42px;
+            height: 42px;
+            border-radius: 10px;
+            background: #eff6ff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            font-size: 18px;
+            border: 1px solid #dbeafe;
+        }
+
+        .type-item h3 {
+            font-size: 16px;
+            font-weight: 600;
+            color: #0f172a;
+            margin-bottom: 3px;
+        }
+
+        .type-item h3 span {
+            color: #64748b;
+            font-weight: 400;
+            font-size: 13px;
+            margin-left: 4px;
+        }
+
+        .type-item p {
+            font-size: 14px;
+            color: #475569;
+        }
+
+        /* Why matters */
+        .dark-section {
+            background: #0f172a;
+            color: #e2e8f0;
+            border-top: none;
+        }
+
+        .dark-section h2 {
+            color: white;
+        }
+
+        .dark-section .lead {
+            color: #94a3b8;
+        }
+
+        .dark-section .section-label {
+            color: #60a5fa;
+        }
+
+        .why-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+            margin-top: 28px;
+        }
+
+        .why-card {
+            background: rgba(255,255,255,0.04);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 12px;
+            padding: 20px;
+        }
+
+        .why-card h3 {
+            color: white;
+            font-size: 16px;
+            font-weight: 600;
+            margin: 12px 0 6px;
+        }
+
+        .why-card p {
+            color: #cbd5e1;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        .why-icon {
+            width: 36px;
+            height: 36px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+        }
+
+        .icon-red { background: rgba(244,63,94,0.15); }
+        .icon-amber { background: rgba(245,158,11,0.15); }
+        .icon-blue { background: rgba(37,99,235,0.15); }
+
+        /* Care */
+        .care-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 14px;
+            margin-top: 28px;
+        }
+
+        .care-card {
+            background: white;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 18px;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.04);
+        }
+
+        .care-icon {
+            width: 34px;
+            height: 34px;
+            border-radius: 8px;
+            background: #2563eb;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+            margin-bottom: 12px;
+        }
+
+        .care-card h3 {
+            font-size: 15px;
+            font-weight: 600;
+            margin-bottom: 5px;
+            color: #0f172a;
+        }
+
+        .care-card p {
+            font-size: 13px;
+            color: #475569;
+            line-height: 1.45;
+        }
+
+        .disclaimer {
+            text-align: center;
+            margin-top: 36px;
+        }
+
+        .disclaimer-inner {
+            display: inline-block;
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            padding: 8px 14px;
+            border-radius: 20px;
+            font-size: 12px;
+            color: #64748b;
+        }
+
+        /* Footer */
+        footer {
+            border-top: 1px solid #e2e8f0;
+            padding: 28px 0;
+            background: #fcfcfc;
+        }
+
+        .footer-inner {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            font-size: 13px;
+            color: #64748b;
+        }
+
+        .footer-brand {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 500;
+            color: #334155;
+        }
+
+        /* Responsive */
+        @media (max-width: 860px) {
+            .two-col {
+                grid-template-columns: 1fr;
+                gap: 28px;
+            }
+            .two-col.reverse > div:first-child {
+                order: 2;
+            }
+            .two-col.reverse > div:last-child {
+                order: 1;
+            }
+            h1 { font-size: 36px; }
+            h2 { font-size: 28px; }
+        }
+
+        @media (max-width: 720px) {
+            .why-grid {
+                grid-template-columns: 1fr;
+            }
+            .care-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+            .nav-links {
+                gap: 14px;
+            }
+            .nav-links a {
+                font-size: 13px;
+            }
+            section {
+                padding: 48px 0;
+            }
+            .hero {
+                padding: 56px 20px 40px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .care-grid {
+                grid-template-columns: 1fr;
+            }
+            .mini-grid {
+                grid-template-columns: 1fr;
+            }
+            h1 { font-size: 32px; }
+            .buttons {
+                flex-direction: column;
+                width: 100%;
+                max-width: 280px;
+                margin: 0 auto;
+            }
+            .btn {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="nav-container">
+            <div class="logo">
+                <div class="logo-mark">🦷</div>
+                <span>ToothStructure</span>
+            </div>
+            <div class="nav-links">
+                <a href="#overview">Anatomy</a>
+                <a href="#layers">Layers</a>
+                <a href="#types">Types</a>
+                <a href="#why">Why It Matters</a>
+                <a href="#care">Care</a>
+            </div>
+        </div>
+    </nav>
+
+    <main>
+        <!-- Hero -->
+        <header class="hero">
+            <div class="badge">
+                <span class="badge-dot"></span>
+                Interactive Learning Guide
+            </div>
+            <h1>Understanding <span class="accent">Tooth Structure</span></h1>
+            <p class="hero-subtitle">Explore the anatomy that keeps your smile strong</p>
+            <div class="buttons">
+                <a href="#overview" class="btn btn-primary">Start Learning</a>
+                <a href="#types" class="btn btn-secondary">View Tooth Types</a>
+            </div>
+        </header>
+
+        <!-- Anatomy Overview -->
+        <section id="overview">
+            <div class="container">
+                <div class="two-col">
+                    <div>
+                        <div class="image-card">
+                            <img src="tooth-cross.jpg" alt="Detailed cross-section diagram of a human tooth showing enamel, dentin, pulp, cementum, periodontal ligament, and alveolar bone with labels">
+                        </div>
+                    </div>
+                    <div>
+                        <div class="section-label">Section 1</div>
+                        <h2>Anatomy Overview</h2>
+                        <p class="lead">A tooth is more than what you see above the gum. Each part works together to help you bite, chew, speak, and protect the living tissue inside.</p>
+                        
+                        <div class="info-list">
+                            <div class="info-card">
+                                <h3>Crown & Root</h3>
+                                <p>The crown is the visible part above the gum. The root anchors the tooth securely into the jawbone.</p>
+                            </div>
+                            <div class="info-card">
+                                <h3>Enamel</h3>
+                                <p>The hardest substance in the body. This outer shield protects against wear, bacteria, and temperature.</p>
+                            </div>
+                            <div class="info-card">
+                                <h3>Dentin</h3>
+                                <p>Beneath enamel, this yellowish layer supports the crown and contains microscopic tubules that connect to the nerve.</p>
+                            </div>
+                            <div class="info-card">
+                                <h3>Pulp</h3>
+                                <p>The living core with nerves and blood vessels that provide nutrients, sensation, and immune defense.</p>
+                            </div>
+                        </div>
+
+                        <div class="mini-grid">
+                            <div class="mini-card">
+                                <h4>Cementum</h4>
+                                <p>Covers the root, helps attach fibers</p>
+                            </div>
+                            <div class="mini-card">
+                                <h4>Periodontal Ligament</h4>
+                                <p>Shock-absorbing fibers holding tooth to bone</p>
+                            </div>
+                            <div class="mini-card" style="grid-column: 1 / -1;">
+                                <h4>Alveolar Bone</h4>
+                                <p>The jawbone socket that surrounds and supports the roots</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Three Main Layers -->
+        <section id="layers" class="layers">
+            <div class="container">
+                <div class="section-label">Section 2</div>
+                <h2>The Three Main Layers</h2>
+                <p class="lead">From hardest to softest, each layer has a critical protective role.</p>
+                
+                <div class="two-col" style="margin-top: 32px;">
+                    <div>
+                        <div class="image-card">
+                            <img src="tooth-layers.jpg" alt="3D illustration showing the three main layers of a tooth: outer enamel, middle dentin, and inner pulp chamber">
+                        </div>
+                    </div>
+                    <div>
+                        <div class="layer-card layer-1">
+                            <h3><span class="layer-number">1</span> Enamel</h3>
+                            <p>Hardest substance in the human body (96% mineral). It's the first line of defense—protecting against acids, bacteria, and chewing forces. Enamel cannot regrow once lost, which is why prevention matters.</p>
+                            <span class="tag tag-blue">Protects</span>
+                        </div>
+
+                        <div class="layer-card layer-2">
+                            <h3><span class="layer-number">2</span> Dentin</h3>
+                            <p>More sensitive than enamel, dentin makes up the bulk of the tooth. It supports the enamel and contains thousands of tiny tubules leading to the nerve. When exposed, it causes sensitivity to hot, cold, and sweet.</p>
+                            <span class="tag tag-amber">Supports</span>
+                        </div>
+
+                        <div class="layer-card layer-3">
+                            <h3><span class="layer-number">3</span> Pulp</h3>
+                            <p>The living center containing nerves and blood vessels. It keeps the tooth alive, provides sensation (pain is a warning!), and forms reparative dentin in response to injury.</p>
+                            <span class="tag tag-rose">Nourishes</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Types of Teeth -->
+        <section id="types">
+            <div class="container">
+                <div class="two-col reverse">
+                    <div>
+                        <div class="section-label">Section 3</div>
+                        <h2>Types of Teeth</h2>
+                        <p class="lead">Adults have 32 permanent teeth, each shaped for a specific job in breaking down food.</p>
+                        
+                        <div class="type-list">
+                            <div class="type-item">
+                                <div class="type-icon">▭</div>
+                                <div>
+                                    <h3>Incisors <span>(8 total)</span></h3>
+                                    <p>Flat, chisel-shaped front teeth for cutting and biting food.</p>
+                                </div>
+                            </div>
+                            <div class="type-item">
+                                <div class="type-icon">▲</div>
+                                <div>
+                                    <h3>Canines <span>(4 total)</span></h3>
+                                    <p>Pointed "eye teeth" for tearing and gripping tougher foods.</p>
+                                </div>
+                            </div>
+                            <div class="type-item">
+                                <div class="type-icon">⬒</div>
+                                <div>
+                                    <h3>Premolars <span>(8 total)</span></h3>
+                                    <p>Transitional teeth with cusps for crushing and grinding.</p>
+                                </div>
+                            </div>
+                            <div class="type-item">
+                                <div class="type-icon">⬛</div>
+                                <div>
+                                    <h3>Molars <span>(12 including wisdom)</span></h3>
+                                    <p>Large, flat back teeth designed for heavy grinding and chewing.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="image-card">
+                            <img src="tooth-types.jpg" alt="Diagram of human upper and lower dental arches showing incisors, canines, premolars, and molars with labels">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Why Structure Matters -->
+        <section id="why" class="dark-section">
+            <div class="container">
+                <div class="section-label">Section 4</div>
+                <h2>Why Structure Matters</h2>
+                <p class="lead">Understanding layers helps explain common dental problems and treatments.</p>
+                
+                <div class="why-grid">
+                    <div class="why-card">
+                        <div class="why-icon icon-red">⚠</div>
+                        <h3>Tooth Decay</h3>
+                        <p>Bacteria produce acid that first dissolves enamel. If untreated, decay progresses through dentin to reach the pulp, causing infection and pain.</p>
+                    </div>
+                    <div class="why-card">
+                        <div class="why-icon icon-amber">⚡</div>
+                        <h3>Sensitivity</h3>
+                        <p>Worn enamel, gum recession, or cracks expose dentin tubules. Hot, cold, or sweet stimuli travel through these tubules to the nerve, causing sharp pain.</p>
+                    </div>
+                    <div class="why-card">
+                        <div class="why-icon icon-blue">🩺</div>
+                        <h3>Root Canals</h3>
+                        <p>When decay or trauma reaches the pulp, a root canal removes the infected tissue, cleans the canals, and seals them—saving the natural tooth structure.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Care Tips -->
+        <section id="care">
+            <div class="container">
+                <div style="text-align: center; max-width: 600px; margin: 0 auto;">
+                    <div class="section-label">Section 5</div>
+                    <h2>Care Tips for Strong Structure</h2>
+                    <p class="lead" style="margin-left: auto; margin-right: auto;">Protect each layer with these daily habits.</p>
+                </div>
+
+                <div class="care-grid">
+                    <div class="care-card">
+                        <div class="care-icon">🪥</div>
+                        <h3>Brush Twice Daily</h3>
+                        <p>Use fluoride toothpaste for 2 minutes. Fluoride strengthens enamel by remineralizing early damage.</p>
+                    </div>
+                    <div class="care-card">
+                        <div class="care-icon">🧵</div>
+                        <h3>Floss Daily</h3>
+                        <p>Cleans between teeth where your brush can't reach, preventing decay at the enamel edges.</p>
+                    </div>
+                    <div class="care-card">
+                        <div class="care-icon">🦷</div>
+                        <h3>Regular Checkups</h3>
+                        <p>Visit every 6 months. Dentists catch cavities in enamel before they reach sensitive dentin.</p>
+                    </div>
+                    <div class="care-card">
+                        <div class="care-icon">💧</div>
+                        <h3>Limit Acid & Sugar</h3>
+                        <p>Soda, juice, and sweets soften enamel. Rinse with water after acidic foods.</p>
+                    </div>
+                    <div class="care-card">
+                        <div class="care-icon">🥊</div>
+                        <h3>Wear Protection</h3>
+                        <p>Use a mouthguard for sports to prevent cracks that expose dentin and pulp.</p>
+                    </div>
+                </div>
+
+                <div class="disclaimer">
+                    <div class="disclaimer-inner">
+                        ⓘ Educational content only. Consult your dentist for personal advice.
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-inner">
+            <div class="footer-brand">
+                <span style="font-size: 16px;">🦷</span>
+                <span>Understanding Tooth Structure</span>
+            </div>
+            <p>Created for learning purposes • Dental Anatomy Guide</p>
+        </div>
+    </footer>
+</body>
+</html>
